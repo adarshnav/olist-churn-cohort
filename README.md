@@ -12,8 +12,8 @@ non-returning customers?
 
 ## Dataset
 Brazilian E-Commerce Public Dataset by Olist (Kaggle), 9 CSV files,
-about 99K orders from Sept 2016 to Aug 2018.
-
+99,441 orders placed from Sept 2016 to Oct 2018. This analysis uses delivered orders
+only, which run to 29 Aug 2018.
 Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
 ## Key Definitions
