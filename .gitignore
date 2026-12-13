@@ -1,0 +1,4 @@
+olist.db
+data/raw/
+__pycache__/
+.venv/
