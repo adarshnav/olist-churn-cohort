@@ -14,6 +14,7 @@ non-returning customers?
 Brazilian E-Commerce Public Dataset by Olist (Kaggle), 9 CSV files,
 99,441 orders placed from Sept 2016 to Oct 2018. This analysis uses delivered orders
 only, which run to 29 Aug 2018.
+
 Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
 ## Key Definitions
@@ -23,13 +24,15 @@ Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - Repeat purchase: an order on a different calendar date than the first order
   (same-day orders excluded, as they are most likely split carts)
 - Churn: no repeat purchase within 90 days of the first order. The 90-day window was
-  chosen after comparing 30, 60, 90, 180 and 365 days (the 180-day repeat rate
-  excluding same-day orders is 1.92%)
+  chosen after comparing 30, 60, 90, 180 and 365 days (repeat rates excluding same-day
+  orders: 0.66%, 1.02%, 1.30%, 1.98% and 3.33%). Longer windows leave fewer customers
+  with a full window (75,387 at 90 days vs 56,036 at 180 days).
 - Eligibility: only customers whose first order is at least 90 days before the data
   cutoff (29 Aug 2018) are counted, so recent customers are not wrongly labelled churned
 - Cohorts included: 2017-01 to 2018-08 (2016 excluded, too few customers)
-- Note: the 90-day churn metrics use first orders up to about 31 May 2018 (cutoff minus
-  90 days). Later cohorts appear only in the retention heatmap, for the months observed.
+- Note: the 90-day churn metrics use first orders up to 31 May 2018 (cutoff minus
+  90 days). Later cohorts appear only in the retention heatmap, for the months observed;
+  the 2018-08 cohort has no observable follow-up month yet, so it has no heatmap row.
 - Data window: Sept 2016 to 29 Aug 2018 (delivered orders)
 
 ## Key Findings
@@ -121,10 +124,10 @@ Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - `sql/mysql_olist_analysis.sql` : MySQL tables, cohort retention table, customer view, driver views
 - `sql/cohort_retention.sql` : SQLite version of the cohort query, used by the Python scripts
 - `load_to_sqlite.py`, `eda_checks.py` : loading and exploration
-- `phase4_window_check.py` : churn window decision
+- `build_customer_table.py` : customer-level feature table (`customer_features.csv`, included in the repo)
+- `phase4_window_check.py` : churn window decision (reads `customer_features.csv`)
 - `cohort_matrix.py`, `cohort_heatmap.py` : cohort retention matrix and heatmap
 - `retention_matrix.csv` : cohort retention matrix, output of `cohort_matrix.py`
-- `build_customer_table.py` : customer-level feature table (`customer_features.csv`)
 - `significance_test.py` : sanity checks, Wilson CI and two-proportion z-tests for the delivery and review comparisons
 - `powerbi/olist_dashboard.pbix` : Power BI dashboard; screenshots are in the same folder
 - `requirements.txt` : Python dependencies
